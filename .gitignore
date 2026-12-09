@@ -1,0 +1,22 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & local runtime databases
+.env
+*.db
+*.db-wal
+*.db-shm
+*service-account*.json
+firebase-adminsdk*.json
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

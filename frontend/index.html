@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPilot AI — Autonomous Task Execution Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">AutoPilot AI</div>
+          <div class="brand-sub">Autonomous Agent OS</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard sections">
+        <button type="button" class="nav-item active" data-section="overview" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-section="create">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>Create New Task</span>
+        </button>
+        <button type="button" class="nav-item" data-section="workspace">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span>Agent Workspace</span>
+          <span class="nav-pill hidden" id="nav-live-pill">LIVE</span>
+        </button>
+        <button type="button" class="nav-item" data-section="analytics">
+          <span class="nav-icon" aria-hidden="true">◔</span>
+          <span>Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-section="history">
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span>Execution History</span>
+        </button>
+        <button type="button" class="nav-item" data-section="tools">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>Tools &amp; Integrations</span>
+        </button>
+        <button type="button" class="nav-item" data-section="settings">
+          <span class="nav-icon" aria-hidden="true">⛭</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-card glass-subtle" aria-live="polite">
+          <div class="mode-row">
+            <span class="pulse-dot" id="sidebar-mode-dot" aria-hidden="true"></span>
+            <span class="mode-label" id="sidebar-mode-text">Checking engine...</span>
+          </div>
+          <div class="mode-sub" id="sidebar-model-text">PromptWars Challenge 1</div>
+          <div class="mode-sub" id="sidebar-auth-text">Operator: local_operator</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">Overview</h1>
+            <p class="page-subtitle" id="page-subtitle">Autonomous planning, multi-tool execution, and adaptive recovery</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-mode" id="topbar-mode-badge">DEMO MODE</span>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="firebase-signin-btn">Sign in with Google</button>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="firebase-signout-btn">Sign Out</button>
+          <button type="button" class="btn btn-primary btn-sm" id="quick-demo-btn">
+            ▶ Run College Event Demo
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area" id="main-content" tabindex="-1">
+        <!-- SECTION 1: OVERVIEW -->
+        <section class="view-section active" id="section-overview" aria-labelledby="page-title">
+          <div class="hero-card glass">
+            <div class="hero-content">
+              <div class="hero-tag">CHALLENGE 1 · AUTONOMOUS SYSTEMS</div>
+              <h2>Goal-to-Execution Autonomous Agent</h2>
+              <p>
+                Enter any complex goal in natural language. AutoPilot AI decomposes objectives into dependency-aware
+                tasks, selects internal tools, enforces human-in-the-loop approvals, and adapts its plan when errors occur.
+              </p>
+              <div class="hero-buttons">
+                <button type="button" class="btn btn-primary" id="hero-launch-demo-btn">▶ Launch Hackathon Demo Scenario</button>
+                <button type="button" class="btn btn-secondary" id="hero-custom-goal-btn">✦ Enter Custom Goal</button>
+              </div>
+            </div>
+            <div class="hero-architecture" aria-label="Autonomous workflow stages">
+              <div class="arch-step"><span>1</span> Goal Understanding</div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-step"><span>2</span> Multi-Step Planning</div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-step"><span>3</span> Tool Execution</div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-step"><span>4</span> Eval &amp; Replan</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card glass">
+              <div class="kpi-label">Total Agent Runs</div>
+              <div class="kpi-value" id="kpi-total-runs">0</div>
+              <div class="kpi-meta" id="kpi-active-runs">0 active</div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-label">Completed Steps</div>
+              <div class="kpi-value" id="kpi-completed-steps">0</div>
+              <div class="kpi-meta" id="kpi-total-steps">of 0 planned</div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-label">Tool Executions</div>
+              <div class="kpi-value" id="kpi-tool-calls">0</div>
+              <div class="kpi-meta" id="kpi-tool-success">100% reliability</div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-label">Completed Workflows</div>
+              <div class="kpi-value" id="kpi-completed-runs">0</div>
+              <div class="kpi-meta" id="kpi-failed-runs">0 failed</div>
+            </div>
+          </div>
+
+          <div class="overview-split">
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Recent Agent Runs</h3>
+                <button type="button" class="btn btn-ghost btn-xs" data-goto="history">View All →</button>
+              </div>
+              <div id="overview-runs-list" class="stack-list">
+                <div class="empty-state">No runs yet. Click "Launch Hackathon Demo Scenario" to begin.</div>
+              </div>
+            </div>
+
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Recent Tool Activity</h3>
+                <button type="button" class="btn btn-ghost btn-xs" data-goto="tools">Inspect Tools →</button>
+              </div>
+              <div id="overview-tools-list" class="stack-list">
+                <div class="empty-state">Tool execution telemetry will appear here.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: CREATE NEW TASK -->
+        <section class="view-section" id="section-create" aria-label="Create New Task">
+          <div class="create-grid">
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Smart Goal Input</h3>
+                <span class="badge badge-accent">Natural Language</span>
+              </div>
+              <form id="goal-form" class="goal-form" novalidate>
+                <label class="field-label" for="goal-input">What goal should AutoPilot AI accomplish?</label>
+                <textarea
+                  id="goal-input"
+                  rows="4"
+                  required
+                  minlength="5"
+                  maxlength="1500"
+                  aria-describedby="goal-help goal-error"
+                  placeholder="e.g., Organize a college technical event and prepare a complete execution plan."
+                >Organize a college technical event and prepare a complete execution plan.</textarea>
+                <div id="goal-help" class="field-hint">Enter 5–1500 characters. All goals are sanitized against prompt injection and command directives.</div>
+                <div id="goal-error" class="form-error hidden" role="alert"></div>
+
+                <div class="real-data-panel glass-subtle">
+                  <div class="real-data-head">
+                    <label class="field-label" for="context-input" style="margin-bottom:0;">Real-World Data Input (Optional: CSV, JSON, Notes)</label>
+                    <label class="btn btn-secondary btn-xs file-upload-btn" for="context-file-input">
+                      ↑ Upload .csv / .json / .txt
+                    </label>
+                    <input type="file" id="context-file-input" accept=".txt,.md,.csv,.json" class="sr-only" />
+                  </div>
+                  <textarea
+                    id="context-input"
+                    rows="3"
+                    maxlength="15000"
+                    placeholder="Paste real CSV rows, JSON records, meeting notes, or a schedule list here—or upload a file above..."
+                  ></textarea>
+
+                  <div class="form-row" style="margin-top:10px;">
+                    <label class="field-label" for="source-url-input">Reference Public URL (Optional, https://)</label>
+                    <input type="url" id="source-url-input" class="text-input" placeholder="https://example.org/event-brief-or-docs" />
+                  </div>
+                </div>
+
+                <div class="options-grid">
+                  <label class="toggle-card glass-subtle">
+                    <input type="checkbox" id="opt-require-approval" checked />
+                    <span>
+                      <span class="toggle-title">Human-in-the-Loop Approval</span>
+                      <span class="toggle-desc">Pause for operator confirmation before external actions (e.g., invitations).</span>
+                    </span>
+                  </label>
+
+                  <label class="toggle-card glass-subtle">
+                    <input type="checkbox" id="opt-live-web" checked />
+                    <span>
+                      <span class="toggle-title">Live Web Research</span>
+                      <span class="toggle-desc">Fetch live Wikipedia / public https:// reference data when online.</span>
+                    </span>
+                  </label>
+
+                  <label class="toggle-card glass-subtle" style="grid-column: 1 / -1;">
+                    <input type="checkbox" id="opt-simulate-failure" />
+                    <span>
+                      <span class="toggle-title">Simulate Failure &amp; Adaptive Replan</span>
+                      <span class="toggle-desc">Triggers a transient tool failure so you can watch retry + replanning live.</span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg" id="launch-agent-btn">
+                    ⚡ Launch Autonomous Agent
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Ready-to-Run Goal Templates</h3>
+                <span class="muted">Click or press Enter to load</span>
+              </div>
+              <div id="presets-container" class="presets-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: AGENT WORKSPACE -->
+        <section class="view-section" id="section-workspace" aria-label="Agent Workspace">
+          <div id="workspace-empty" class="card glass empty-workspace">
+            <h3>No Active Agent Run Selected</h3>
+            <p>Launch a new goal or pick a run from Execution History to monitor live autonomous execution.</p>
+            <div class="hero-buttons" style="justify-content:center; margin-top: 14px;">
+              <button type="button" class="btn btn-primary" id="ws-run-demo-btn">▶ Run College Event Demo</button>
+              <button type="button" class="btn btn-secondary" data-goto="create">✦ Custom Goal</button>
+            </div>
+          </div>
+
+          <div id="workspace-active" class="hidden">
+            <div class="card glass workspace-header-card">
+              <div class="ws-top-row">
+                <div class="ws-goal-block">
+                  <div class="ws-meta-row">
+                    <span class="status-badge" id="ws-status-badge" aria-live="polite">IDLE</span>
+                    <span class="badge badge-subtle" id="ws-mode-badge">DEMO</span>
+                    <span class="mono-id" id="ws-run-id"></span>
+                  </div>
+                  <h2 id="ws-goal-title">Goal Title</h2>
+                  <p class="ws-summary-line" id="ws-final-summary" aria-live="polite"></p>
+                </div>
+
+                <div class="ws-controls" role="group" aria-label="Workflow controls">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-pause">⏸ Pause</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-resume">▶ Resume</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="btn-cancel">✕ Cancel</button>
+                </div>
+              </div>
+
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ws-progressbar">
+                <div class="progress-fill" id="ws-progress-fill" style="width: 0%"></div>
+              </div>
+
+              <div class="ws-metrics-strip">
+                <div class="mini-stat">
+                  <span class="mini-label">Current Step</span>
+                  <span class="mini-val" id="ws-current-step">—</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Completed</span>
+                  <span class="mini-val text-success" id="ws-completed-count">0</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Pending</span>
+                  <span class="mini-val text-info" id="ws-pending-count">0</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Failed</span>
+                  <span class="mini-val text-danger" id="ws-failed-count">0</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Replans</span>
+                  <span class="mini-val text-purple" id="ws-replan-count">0</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Tool Calls</span>
+                  <span class="mini-val" id="ws-tool-count">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Human Approval Banner -->
+            <div class="approval-banner glass hidden" id="ws-approval-banner" role="region" aria-labelledby="apr-title" aria-live="assertive">
+              <div class="approval-header">
+                <div>
+                  <div class="approval-tag">HUMAN APPROVAL REQUIRED</div>
+                  <h3 id="apr-title">Action awaiting confirmation</h3>
+                </div>
+                <span class="badge badge-warning" id="apr-tool-badge">report_generator</span>
+              </div>
+              <p id="apr-reason" class="approval-reason"></p>
+              <pre class="code-preview" id="apr-payload"></pre>
+              <div class="approval-actions-row">
+                <label class="sr-only" for="apr-note-input">Reviewer note</label>
+                <input type="text" id="apr-note-input" class="text-input" placeholder="Optional reviewer note (e.g., Approved for campus mailing list)..." />
+                <button type="button" class="btn btn-success" id="btn-approve">✓ Approve &amp; Execute</button>
+                <button type="button" class="btn btn-danger" id="btn-reject">✕ Reject &amp; Adapt Plan</button>
+              </div>
+            </div>
+
+            <div class="ws-upper-grid">
+              <div class="card glass">
+                <div class="card-header">
+                  <h3>Goal Understanding &amp; Strategy</h3>
+                  <span class="badge badge-subtle" id="ws-complexity-badge">—</span>
+                </div>
+                <div id="ws-understanding-body" class="understanding-body">
+                  <div class="empty-state">Waiting for planner output...</div>
+                </div>
+              </div>
+
+              <div class="card glass">
+                <div class="card-header">
+                  <h3>Execution Plan Pipeline</h3>
+                  <span class="muted" id="ws-plan-count">0 steps</span>
+                </div>
+                <div id="ws-steps-list" class="steps-pipeline">
+                  <div class="empty-state">Generating execution steps...</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-lower-grid">
+              <div class="card glass">
+                <div class="card-header">
+                  <div class="tab-group" role="tablist" aria-label="Execution logs">
+                    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-logtab="events">Agent Event Stream</button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-logtab="tools">Tool Activity Logs</button>
+                  </div>
+                  <span class="muted" id="ws-log-counter">0 entries</span>
+                </div>
+                <div id="ws-events-feed" class="log-feed" role="tabpanel"></div>
+                <div id="ws-tools-feed" class="log-feed hidden" role="tabpanel"></div>
+              </div>
+
+              <div class="card glass">
+                <div class="card-header">
+                  <h3>Generated Deliverables &amp; Outputs</h3>
+                  <span class="badge badge-accent" id="ws-artifacts-count">0 artifacts</span>
+                </div>
+                <div id="ws-artifacts-list" class="artifacts-list">
+                  <div class="empty-state">Deliverables (checklists, schedules, invitations, reports) will appear here as steps finish.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: USAGE & ANALYTICS -->
+        <section class="view-section" id="section-analytics" aria-label="Usage and Analytics">
+          <div class="card-header" style="margin-bottom: 14px;">
+            <div>
+              <h2 style="font-size:1.15rem;">Live Telemetry &amp; Performance Analytics</h2>
+              <p class="muted">Real-time metrics computed directly from SQLite execution, tool, and LLM telemetry tables</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh-analytics-btn">↻ Refresh Analytics</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card glass">
+              <div class="kpi-label">Total Tasks Created</div>
+              <div class="kpi-value" id="an-tasks-total">0</div>
+              <div class="kpi-meta" id="an-tasks-breakdown">0 done · 0 pending · 0 failed</div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-label">Gemini / Planner Calls</div>
+              <div class="kpi-value" id="an-llm-requests">0</div>
+              <div class="kpi-meta" id="an-llm-tokens">0 total tokens</div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-label">Avg Run Execution</div>
+              <div class="kpi-value" id="an-avg-duration">0 ms</div>
+              <div class="kpi-meta" id="an-avg-llm">Avg planner: 0 ms</div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-label">Retries &amp; Errors</div>
+              <div class="kpi-value" id="an-retries">0</div>
+              <div class="kpi-meta" id="an-errors">0 API errors · 0 tool errors</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Task Outcome Breakdown</h3>
+                <span class="badge badge-subtle" id="an-replan-badge">0 replans</span>
+              </div>
+              <div id="an-task-chart" class="chart-bars"></div>
+            </div>
+
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Tool Execution &amp; Latency</h3>
+                <span class="badge badge-accent" id="an-tool-total-badge">0 calls</span>
+              </div>
+              <div id="an-tool-chart" class="chart-bars"></div>
+            </div>
+          </div>
+
+          <div class="card glass" style="margin-top: 18px;">
+            <div class="card-header">
+              <h3>Recent Workflow Execution Durations</h3>
+              <span class="muted">Measured end-to-end duration (ms)</span>
+            </div>
+            <div id="an-runs-chart" class="chart-bars"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: EXECUTION HISTORY -->
+        <section class="view-section" id="section-history" aria-label="Execution History">
+          <div class="card glass">
+            <div class="card-header">
+              <h3>Execution History</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="refresh-history-btn">↻ Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Run ID</th>
+                    <th scope="col">Goal</th>
+                    <th scope="col">Mode</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Progress</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: TOOLS & INTEGRATIONS -->
+        <section class="view-section" id="section-tools" aria-label="Tools and Integrations">
+          <div class="tools-grid" id="tools-cards-grid"></div>
+          <div class="card glass" style="margin-top: 20px;">
+            <div class="card-header">
+              <h3>Global Tool Invocation Audit Log</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="refresh-tools-btn">↻ Refresh</button>
+            </div>
+            <div id="global-tool-logs" class="log-feed"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: SETTINGS -->
+        <section class="view-section" id="section-settings" aria-label="Settings">
+          <div class="settings-grid">
+            <div class="card glass">
+              <div class="card-header">
+                <h3>AI Engine, Security &amp; Google Cloud Status</h3>
+                <span class="badge badge-mode" id="settings-mode-badge">DEMO</span>
+              </div>
+              <div class="settings-info-list" id="settings-env-info"></div>
+            </div>
+
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Agent Governance &amp; Safety Limits</h3>
+              </div>
+              <form id="settings-form" class="settings-form">
+                <label class="toggle-card glass-subtle">
+                  <input type="checkbox" id="set-require-approval" />
+                  <span>
+                    <span class="toggle-title">Require Human Approval by Default</span>
+                    <span class="toggle-desc">Enforces operator confirmation for external-impact actions.</span>
+                  </span>
+                </label>
+
+                <div class="form-row">
+                  <label class="field-label" for="set-max-retries">Max Step Retries (0–5)</label>
+                  <input type="number" id="set-max-retries" class="text-input" min="0" max="5" value="2" />
+                </div>
+
+                <div class="form-row">
+                  <label class="field-label" for="set-max-replans">Max Adaptive Replan Cycles (0–5)</label>
+                  <input type="number" id="set-max-replans" class="text-input" min="0" max="5" value="2" />
+                </div>
+
+                <div class="form-row">
+                  <label class="field-label" for="set-step-delay">Step Execution Delay (seconds, 0.0–3.0)</label>
+                  <input type="number" id="set-step-delay" class="text-input" min="0.0" max="3.0" step="0.05" value="0.15" />
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save Runtime Settings</button>
+                  <span class="save-feedback" id="settings-save-msg" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
